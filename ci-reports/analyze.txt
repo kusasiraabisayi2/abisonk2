@@ -1,5 +1,2 @@
 Analyzing abisonk2...                                           
-
-  error • The constructor being called isn't a const constructor • lib/screens/profile_screen.dart:143:24 • const_with_non_const
-
-1 issue found. (ran in 9.2s)
+No issues found! (ran in 9.2s)
