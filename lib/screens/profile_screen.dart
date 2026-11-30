@@ -140,14 +140,22 @@ class ProfileScreen extends StatelessWidget {
       context: context,
       applicationName: 'Duka',
       applicationVersion: '1.0.0',
-      applicationIcon: const Container(
+      applicationIcon: const SizedBox(
         width: 56,
         height: 56,
-        decoration: BoxDecoration(
-          color: AppColors.primary,
-          borderRadius: BorderRadius.all(Radius.circular(14)),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppColors.primary,
+            borderRadius: BorderRadius.all(Radius.circular(14)),
+          ),
+          child: Center(
+            child: Icon(
+              Icons.shopping_bag_rounded,
+              color: Colors.white,
+              size: 30,
+            ),
+          ),
         ),
-        child: Icon(Icons.shopping_bag_rounded, color: Colors.white, size: 30),
       ),
       applicationLegalese: 'A demo e-commerce app built with Flutter.',
       children: const [
