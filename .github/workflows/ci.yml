@@ -58,10 +58,18 @@ jobs:
           exit $status
 
       - name: Build web (release)
-        run: flutter build web --release --pwa-strategy=none --base-href=/abisonk2/
+        run: |
+          flutter build web --release --pwa-strategy=none --base-href=/abisonk2/ > ci-reports/web.txt 2>&1
+          status=$?
+          tail -n 40 ci-reports/web.txt
+          exit $status
 
       - name: Build Android debug APK
-        run: flutter build apk --debug
+        run: |
+          flutter build apk --debug > ci-reports/apk.txt 2>&1
+          status=$?
+          tail -n 120 ci-reports/apk.txt
+          exit $status
 
       - name: Commit generated platform folders
         run: |
