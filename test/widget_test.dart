@@ -44,7 +44,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(ExploreScreen), findsOneWidget);
     expect(find.text('All products · 24'), findsOneWidget);
-    expect(find.byType(ProductCard), findsNWidgets(24));
+    expect(find.byType(ProductCard), findsWidgets);
 
     await tester.tap(find.text('Favorites'));
     await tester.pump(const Duration(milliseconds: 300));

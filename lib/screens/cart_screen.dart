@@ -243,6 +243,7 @@ class _PromoCodeTileState extends State<_PromoCodeTile> {
               ),
               const SizedBox(width: 12),
               SizedBox(
+                width: 96,
                 height: 52,
                 child: OutlinedButton(
                   onPressed: _apply,

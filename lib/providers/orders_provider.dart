@@ -48,6 +48,7 @@ class OrdersProvider extends ChangeNotifier {
       await _store.markSeeded();
       await _persist();
     }
+    _orders.sort((a, b) => b.placedAt.compareTo(a.placedAt));
     notifyListeners();
   }
 

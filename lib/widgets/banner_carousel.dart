@@ -13,7 +13,7 @@ class BannerCarousel extends StatefulWidget {
     required this.banners,
     required this.onTap,
     this.autoPlay = true,
-    this.height = 176,
+    this.height = 200,
   });
 
   final List<PromoBanner> banners;
@@ -131,10 +131,11 @@ class _BannerCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -153,7 +154,7 @@ class _BannerCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   SizedBox(
                     width: 260,
                     child: Text(
@@ -165,7 +166,7 @@ class _BannerCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 2),
                   SizedBox(
                     width: 250,
                     child: Text(
@@ -173,11 +174,11 @@ class _BannerCard extends StatelessWidget {
                       style: textTheme.bodySmall?.copyWith(
                         color: Colors.white.withValues(alpha: 0.85),
                       ),
-                      maxLines: 2,
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   FilledButton(
                     onPressed: onTap,
                     style: FilledButton.styleFrom(

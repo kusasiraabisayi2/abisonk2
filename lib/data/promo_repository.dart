@@ -1,3 +1,4 @@
+import '../core/formatters.dart';
 import '../models/promo_code.dart';
 
 abstract final class PromoRepository {
@@ -33,7 +34,8 @@ abstract final class PromoRepository {
       if (promo.code == normalized) {
         if (subtotal < promo.minSubtotal) {
           return PromoResult.failure(
-            '${promo.code} needs a subtotal of at least UGX ${promo.minSubtotal.round()}',
+            '${promo.code} needs a subtotal of at least '
+            '${Formatters.price(promo.minSubtotal)}',
           );
         }
         return PromoResult.success(promo);

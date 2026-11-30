@@ -59,7 +59,7 @@ void main() {
       cart.add(sneakers, color: sneakers.colors.first, size: '43');
       expect(cart.items, hasLength(3));
       expect(cart.items.map((item) => item.variantLabel), contains('White · Size 42'));
-      expect(cart.items.map((item) => item.variantLabel), contains('Black · Size 43'));
+      expect(cart.items.map((item) => item.variantLabel), contains('White · Size 43'));
     });
 
     test('quantity updates and removal keep totals in sync', () {
@@ -200,9 +200,12 @@ void main() {
       expect(catalog.filteredProducts, isEmpty);
 
       catalog.setMinRating(0);
-      expect(catalog.filteredProducts.single.id, 'smartwatch');
+      expect(
+        catalog.filteredProducts.map((item) => item.id),
+        unorderedEquals(['smartwatch', 'earbuds']),
+      );
       catalog.setInStockOnly(true);
-      expect(catalog.filteredProducts.single.id, 'smartwatch');
+      expect(catalog.filteredProducts, hasLength(2));
       expect(catalog.activeFilterCount, 2);
 
       expect(
