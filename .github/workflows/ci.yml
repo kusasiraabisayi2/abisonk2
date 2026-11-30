@@ -35,11 +35,54 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      # The analyzer output is re-emitted as workflow annotations so it can be
+      # read through the GitHub API without downloading the raw logs.
       - name: Analyze
-        run: flutter analyze
+        run: |
+          flutter analyze > analyze.log 2>&1
+          status=$?
+          cat analyze.log
+          python3 - <<'PY'
+          import re
+          log = open('analyze.log').read()
+          issues = [l.strip() for l in log.splitlines() if re.match(r'\s*(error|warning|info)\s*•', l)]
+          if not issues:
+              print('::error title=flutter analyze::' + log[-3500:].replace('\n', '%0A'))
+          chunks, cur = [], ''
+          for line in issues:
+              if len(cur) + len(line) + 4 > 3500:
+                  chunks.append(cur); cur = ''
+              cur += line + '%0A'
+          if cur:
+              chunks.append(cur)
+          for c in chunks[:50]:
+              print(f'::error title=flutter analyze — {len(issues)} issue(s)::{c}')
+          PY
+          exit $status
 
       - name: Test
-        run: flutter test
+        run: |
+          flutter test --reporter expanded > test.log 2>&1
+          status=$?
+          tail -n 200 test.log
+          if [ $status -ne 0 ]; then
+            python3 - <<'PY'
+          import re
+          lines = open('test.log').read().splitlines()
+          keep = [l for l in lines if re.search(r'(\[E\]|Expected:|Actual:|Which:|Error|error|Exception|failed|FAIL|test/|══)', l)]
+          text = '%0A'.join(l.strip() for l in keep) or '%0A'.join(lines)
+          chunks, cur = [], ''
+          for part in text.split('%0A'):
+              if len(cur) + len(part) + 4 > 3500:
+                  chunks.append(cur); cur = ''
+              cur += part + '%0A'
+          if cur:
+              chunks.append(cur)
+          for c in chunks[:50]:
+              print('::error title=flutter test failed::' + c)
+          PY
+          fi
+          exit $status
 
       - name: Build web (release)
         run: flutter build web --release --pwa-strategy=none --base-href=/abisonk2/
