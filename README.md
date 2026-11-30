@@ -95,9 +95,11 @@ flutter analyze
 flutter test
 ```
 
-The test suite covers pricing rules, promo validation, the filter/sort pipeline, formatters, every provider (including persistence round-trips through mocked `shared_preferences`) and four widget tests driving the real app (tab navigation, search, add-to-cart, favourites, buy-now → checkout).
+The 50+ tests cover pricing rules, promo validation, the filter/sort pipeline, formatters, every provider (including persistence round-trips through mocked `shared_preferences`) and four widget tests driving the real app (tab navigation, search, add-to-cart, favourites, buy-now → checkout).
 
-GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every push/PR: `flutter analyze` → `flutter test` → `flutter build web` → `flutter build apk --debug`, and publishes the web build to **GitHub Pages** (`https://<user>.github.io/abisonk2/`) so the app can be tried in a browser.
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every push/PR: `flutter analyze` → `flutter test` → `flutter build web` → `flutter build apk --debug`. The web build is uploaded as an artifact and deployed to **GitHub Pages** (`https://<user>.github.io/abisonk2/`) so the app can be tried in a browser — enable it once under *Settings → Pages → Source: GitHub Actions* (the deploy job is non-blocking until then).
+
+> Tip: a commit whose message contains `[preview]` makes CI also copy the web build into `preview/web/` (git-ignored locally) and commit it, so a checkout can serve the app statically without GitHub Pages.
 
 ## 🔑 Demo data
 
