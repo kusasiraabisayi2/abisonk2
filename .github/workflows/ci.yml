@@ -41,43 +41,22 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # Analyzer / test output is captured to ci-reports/ and committed back to
-      # the branch (see "Publish CI reports") so it can be read without access
-      # to the raw run logs.
       - name: Analyze
         run: |
-          mkdir -p ci-reports
-          flutter analyze > ci-reports/analyze.txt 2>&1
-          status=$?
-          cat ci-reports/analyze.txt
-          grep -E '^ *(error|warning|info) ' ci-reports/analyze.txt | head -50 | while IFS= read -r line; do
+          flutter analyze 2>&1 | tee analyze.log
+          grep -E '^ *(error|warning|info) ' analyze.log | head -50 | while IFS= read -r line; do
             echo "::error title=flutter analyze::${line#"${line%%[![:space:]]*}"}"
           done
-          exit $status
 
       - name: Test
-        run: |
-          mkdir -p ci-reports
-          flutter test --reporter expanded > ci-reports/test.txt 2>&1
-          status=$?
-          tail -n 120 ci-reports/test.txt
-          exit $status
+        run: flutter test --reporter expanded
 
-      # CanvasKit is loaded from Flutter's CDN at runtime, which keeps the
-      # build (and the optional branch preview below) small.
+      # Base href matches the GitHub Pages URL (<user>.github.io/abisonk2/).
       - name: Build web (release)
-        run: |
-          flutter build web --release --web-resources-cdn --pwa-strategy=none --base-href=/abisonk2/ > ci-reports/web.txt 2>&1
-          status=$?
-          tail -n 40 ci-reports/web.txt
-          exit $status
+        run: flutter build web --release --web-resources-cdn --pwa-strategy=none --base-href=/abisonk2/
 
       - name: Build Android debug APK
-        run: |
-          flutter build apk --debug > ci-reports/apk.txt 2>&1
-          status=$?
-          tail -n 120 ci-reports/apk.txt
-          exit $status
+        run: flutter build apk --debug
 
       - name: Commit generated platform folders
         run: |
@@ -89,17 +68,6 @@ jobs:
             git push
           else
             echo "No platform changes to commit."
-          fi
-
-      - name: Publish CI reports
-        if: always()
-        run: |
-          if git status --porcelain --untracked-files=normal -- ci-reports | grep -q .; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add ci-reports
-            git commit -m "ci: analyzer & test reports [skip ci]"
-            git push
           fi
 
       # Optional: a commit whose message contains "[preview]" makes CI copy the
