@@ -35,53 +35,26 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # The analyzer output is re-emitted as workflow annotations so it can be
-      # read through the GitHub API without downloading the raw logs.
+      # Analyzer / test output is captured to ci-reports/ and committed back to
+      # the branch (see "Publish CI reports") so it can be read without access
+      # to the raw run logs.
       - name: Analyze
         run: |
-          flutter analyze > analyze.log 2>&1
+          mkdir -p ci-reports
+          flutter analyze > ci-reports/analyze.txt 2>&1
           status=$?
-          cat analyze.log
-          python3 - <<'PY'
-          import re
-          log = open('analyze.log').read()
-          issues = [l.strip() for l in log.splitlines() if re.match(r'\s*(error|warning|info)\s*•', l)]
-          if not issues:
-              print('::error title=flutter analyze::' + log[-3500:].replace('\n', '%0A'))
-          chunks, cur = [], ''
-          for line in issues:
-              if len(cur) + len(line) + 4 > 3500:
-                  chunks.append(cur); cur = ''
-              cur += line + '%0A'
-          if cur:
-              chunks.append(cur)
-          for c in chunks[:50]:
-              print(f'::error title=flutter analyze — {len(issues)} issue(s)::{c}')
-          PY
+          cat ci-reports/analyze.txt
+          grep -E '^ *(error|warning|info) ' ci-reports/analyze.txt | head -50 | while IFS= read -r line; do
+            echo "::error title=flutter analyze::${line#"${line%%[![:space:]]*}"}"
+          done
           exit $status
 
       - name: Test
         run: |
-          flutter test --reporter expanded > test.log 2>&1
+          mkdir -p ci-reports
+          flutter test --reporter expanded > ci-reports/test.txt 2>&1
           status=$?
-          tail -n 200 test.log
-          if [ $status -ne 0 ]; then
-            python3 - <<'PY'
-          import re
-          lines = open('test.log').read().splitlines()
-          keep = [l for l in lines if re.search(r'(\[E\]|Expected:|Actual:|Which:|Error|error|Exception|failed|FAIL|test/|══)', l)]
-          text = '%0A'.join(l.strip() for l in keep) or '%0A'.join(lines)
-          chunks, cur = [], ''
-          for part in text.split('%0A'):
-              if len(cur) + len(part) + 4 > 3500:
-                  chunks.append(cur); cur = ''
-              cur += part + '%0A'
-          if cur:
-              chunks.append(cur)
-          for c in chunks[:50]:
-              print('::error title=flutter test failed::' + c)
-          PY
-          fi
+          tail -n 120 ci-reports/test.txt
           exit $status
 
       - name: Build web (release)
@@ -100,6 +73,17 @@ jobs:
             git push
           else
             echo "No platform changes to commit."
+          fi
+
+      - name: Publish CI reports
+        if: always()
+        run: |
+          if git status --porcelain --untracked-files=normal -- ci-reports | grep -q .; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ci-reports
+            git commit -m "ci: analyzer & test reports [skip ci]"
+            git push
           fi
 
       - name: Upload web build
