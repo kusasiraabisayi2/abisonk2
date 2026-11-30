@@ -63,9 +63,11 @@ jobs:
           tail -n 120 ci-reports/test.txt
           exit $status
 
+      # CanvasKit is loaded from Flutter's CDN at runtime, which keeps the
+      # build (and the optional branch preview below) small.
       - name: Build web (release)
         run: |
-          flutter build web --release --pwa-strategy=none --base-href=/abisonk2/ > ci-reports/web.txt 2>&1
+          flutter build web --release --web-resources-cdn --pwa-strategy=none --base-href=/abisonk2/ > ci-reports/web.txt 2>&1
           status=$?
           tail -n 40 ci-reports/web.txt
           exit $status
@@ -99,6 +101,20 @@ jobs:
             git commit -m "ci: analyzer & test reports [skip ci]"
             git push
           fi
+
+      # Optional: a commit whose message contains "[preview]" makes CI copy the
+      # web build into preview/web/ and commit it, so it can be served anywhere
+      # straight from a checkout (GitHub Pages is the primary distribution).
+      - name: Publish web preview to branch
+        if: always() && contains(github.event.head_commit.message, '[preview]') && hashFiles('build/web/index.html') != ''
+        run: |
+          git pull --rebase -q || true
+          rm -rf preview/web && mkdir -p preview && cp -R build/web preview/web
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/web
+          git commit -m "chore: refresh web preview [skip ci]"
+          git push
 
       - name: Upload web build
         uses: actions/upload-artifact@v4

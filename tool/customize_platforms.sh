@@ -27,12 +27,12 @@ if [ -f web/manifest.json ]; then
   sed -i 's/"name": "duka"/"name": "Duka"/; s/"short_name": "duka"/"short_name": "Duka"/' web/manifest.json
 fi
 if [ -f web/index.html ]; then
-  sed -i 's#<title>duka</title>#<title>Duka</title>#' web/index.html
+  sed -i 's#<title>duka</title>#<title>Duka</title>#; s/content="duka"/content="Duka"/' web/index.html
 fi
 
 # ---- Linux / Windows ---------------------------------------------------
 if [ -f linux/runner/my_application.cc ]; then
-  sed -i 's/gtk_header_bar_set_title(header_bar, "duka")/gtk_header_bar_set_title(header_bar, "Duka")/' linux/runner/my_application.cc
+  sed -i 's/gtk_header_bar_set_title(header_bar, "duka")/gtk_header_bar_set_title(header_bar, "Duka")/; s/gtk_window_set_title(window, "duka")/gtk_window_set_title(window, "Duka")/' linux/runner/my_application.cc
 fi
 if [ -f windows/runner/main.cpp ]; then
   sed -i 's/window.Create(L"duka"/window.Create(L"Duka"/' windows/runner/main.cpp

@@ -42,3 +42,6 @@ app.*.map.json
 # Local tooling / scratch
 .raw/
 tool/out/
+
+# Build artefacts copied into the tree by CI for preview purposes (see ci.yml)
+/preview/
