@@ -136,7 +136,7 @@ class ProfileScreen extends StatelessWidget {
   }
 
   void _about(BuildContext context) {
-    unawaited(showAboutDialog(
+    showAboutDialog(
       context: context,
       applicationName: 'Duka',
       applicationVersion: '1.0.0',
@@ -145,7 +145,7 @@ class ProfileScreen extends StatelessWidget {
         height: 56,
         decoration: BoxDecoration(
           color: AppColors.primary,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.all(Radius.circular(14)),
         ),
         child: Icon(Icons.shopping_bag_rounded, color: Colors.white, size: 30),
       ),
@@ -158,7 +158,7 @@ class ProfileScreen extends StatelessWidget {
           'tracking and favourites — with offline-first local persistence.',
         ),
       ],
-    ));
+    );
   }
 
   Future<void> _resetDemoData(BuildContext context) async {
@@ -315,7 +315,7 @@ class _ProfileHeader extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: const BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.all(Radius.circular(20)),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,

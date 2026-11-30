@@ -102,7 +102,7 @@ abstract final class AppTheme {
             fontSize: 15,
           ),
           shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.all(Radius.circular(14)),
           ),
         ),
       ),
@@ -117,7 +117,7 @@ abstract final class AppTheme {
             fontSize: 15,
           ),
           shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.all(Radius.circular(14)),
           ),
         ),
       ),
@@ -131,7 +131,7 @@ abstract final class AppTheme {
             fontSize: 15,
           ),
           shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.all(Radius.circular(14)),
           ),
         ),
       ),
@@ -165,12 +165,12 @@ abstract final class AppTheme {
       ),
       chipTheme: ChipThemeData(
         side: BorderSide.none,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
         labelStyle: textTheme.labelLarge,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
         backgroundColor: isDark ? AppColors.surfaceDarkHigh : Color(0xFF1F2937),
         contentTextStyle: const TextStyle(color: Colors.white, fontSize: 14),
         actionTextColor: AppColors.accent,
@@ -212,7 +212,7 @@ abstract final class AppTheme {
 
   static OutlineInputBorder _border(Color color, {double width = 1}) =>
       OutlineInputBorder(
-        borderRadius: const BorderRadius.circular(14),
+        borderRadius: const BorderRadius.all(Radius.circular(14)),
         borderSide: BorderSide(color: color, width: width),
       );
 

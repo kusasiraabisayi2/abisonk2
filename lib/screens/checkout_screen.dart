@@ -16,7 +16,7 @@ import '../widgets/app_button.dart';
 import '../widgets/app_containers.dart';
 import '../widgets/app_feedback.dart';
 import '../widgets/product_image.dart';
-import 'order_success_screen.dart';
+import 'order_screens.dart';
 
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
@@ -61,11 +61,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   static final RegExp _phonePattern = RegExp(r'^(\+?256|0)\d{9}$');
 
-  bool _validate(Address? address) {
-    if (address == null) {
-      AppFeedback.snackbar(context, 'Please add a delivery address');
-      return false;
-    }
+  bool _validatePayment() {
     if (_payment.requiresPhone) {
       final normalized = _phoneController.text.replaceAll(RegExp(r'[\s()-]'), '');
       if (!_phonePattern.hasMatch(normalized)) {
@@ -86,7 +82,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final orders = context.read<OrdersProvider>();
     final address =
         profile.addressById(_selectedAddressId ?? '') ?? profile.defaultAddress;
-    if (!_validate(address)) {
+    if (address == null) {
+      AppFeedback.snackbar(context, 'Please add a delivery address');
+      return;
+    }
+    if (!_validatePayment()) {
       return;
     }
 
@@ -123,7 +123,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       payment: _payment,
       delivery: _delivery,
     );
-    Navigator.of(context, rootNavigator: true).pop();
+    Navigator.of(context, rootNavigator: true).pop<void>();
     if (!mounted) {
       return;
     }
@@ -246,9 +246,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Icon(
-                            method == DeliveryMethod.standard
-                                ? Icons.local_shipping_outlined
-                                : Icons.bolt_rounded,
+                            method.icon,
                             color: scheme.onPrimaryContainer,
                           ),
                           const SizedBox(height: 8),
@@ -329,7 +327,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     child: Row(
                       children: [
                         ClipRRect(
-                          borderRadius: const BorderRadius.circular(8),
+                          borderRadius: const BorderRadius.all(Radius.circular(8)),
                           child: SizedBox(
                             width: 44,
                             height: 44,
@@ -455,7 +453,7 @@ class _SelectableCard extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: selected ? scheme.primaryContainer.withValues(alpha: 0.5) : scheme.surface,
-          borderRadius: const BorderRadius.circular(14),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           border: Border.all(
             color: selected ? scheme.primary : scheme.outlineVariant,
             width: selected ? 1.5 : 1,
@@ -494,7 +492,7 @@ class _PaymentTile extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     return InkWell(
       onTap: onTap,
-      borderRadius: const BorderRadius.circular(12),
+      borderRadius: const BorderRadius.all(Radius.circular(12)),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         child: Row(

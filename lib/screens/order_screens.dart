@@ -228,7 +228,7 @@ class OrderDetailScreen extends StatelessWidget {
                   height: 52,
                   decoration: BoxDecoration(
                     color: order.status.color.withValues(alpha: 0.12),
-                    borderRadius: const BorderRadius.circular(14),
+                    borderRadius: const BorderRadius.all(Radius.circular(14)),
                   ),
                   child: Icon(order.status.icon, color: order.status.color),
                 ),
@@ -415,7 +415,7 @@ class _OrderItemRow extends StatelessWidget {
       child: Row(
         children: [
           ClipRRect(
-            borderRadius: const BorderRadius.circular(10),
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
             child: SizedBox(
               width: 60,
               height: 60,

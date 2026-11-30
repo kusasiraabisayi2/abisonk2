@@ -32,15 +32,28 @@ enum PaymentMethod {
 }
 
 enum DeliveryMethod {
-  standard('Standard delivery', '2–3 business days', 3000.0, 3),
-  express('Express delivery', 'Same day · order before 2 PM', 7000.0, 1);
+  standard(
+    'Standard delivery',
+    '2–3 business days',
+    3000.0,
+    3,
+    Icons.local_shipping_outlined,
+  ),
+  express(
+    'Express delivery',
+    'Same day · order before 2 PM',
+    7000.0,
+    1,
+    Icons.bolt_rounded,
+  );
 
-  const DeliveryMethod(this.label, this.eta, this.fee, this.days);
+  const DeliveryMethod(this.label, this.eta, this.fee, this.days, this.icon);
 
   final String label;
   final String eta;
   final double fee;
   final int days;
+  final IconData icon;
 }
 
 /// A snapshot of a cart item at the time an order was placed.

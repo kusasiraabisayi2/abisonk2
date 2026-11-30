@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../core/formatters.dart';
 import '../models/order.dart';
 import '../providers/cart_provider.dart';
+import 'order_widgets.dart';
 import 'product_image.dart';
 
 /// Snackbars and dialogs used across the app.
@@ -173,7 +175,7 @@ class SizeOption extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
         decoration: BoxDecoration(
           color: selected ? scheme.primary : scheme.surface,
-          borderRadius: const BorderRadius.circular(10),
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
           border: Border.all(
             color: selected ? scheme.primary : scheme.outlineVariant,
             width: selected ? 1.5 : 1,
@@ -209,14 +211,14 @@ class OrderCard extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: scheme.surface,
-          borderRadius: const BorderRadius.circular(16),
+          borderRadius: const BorderRadius.all(Radius.circular(16)),
           border: Border.all(color: scheme.outlineVariant),
         ),
         child: Row(
           children: [
             if (cover != null)
               ClipRRect(
-                borderRadius: const BorderRadius.circular(12),
+                borderRadius: const BorderRadius.all(Radius.circular(12)),
                 child: SizedBox(
                   width: 64,
                   height: 64,

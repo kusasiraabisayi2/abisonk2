@@ -23,7 +23,7 @@ class AppCard extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: color ?? scheme.surface,
-          borderRadius: const BorderRadius.circular(16),
+          borderRadius: const BorderRadius.all(Radius.circular(16)),
           border: Border.all(color: scheme.outlineVariant),
         ),
         child: Padding(padding: padding, child: child),
@@ -92,7 +92,7 @@ class InfoTile extends StatelessWidget {
           height: 40,
           decoration: BoxDecoration(
             color: scheme.primaryContainer,
-            borderRadius: const BorderRadius.circular(12),
+            borderRadius: const BorderRadius.all(Radius.circular(12)),
           ),
           child: Icon(icon, size: 20, color: scheme.onPrimaryContainer),
         ),

@@ -201,7 +201,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           ),
                           decoration: BoxDecoration(
                             color: scheme.error.withValues(alpha: 0.12),
-                            borderRadius: const BorderRadius.circular(6),
+                            borderRadius: const BorderRadius.all(Radius.circular(6)),
                           ),
                           child: Text(
                             'Save ${product.discountPercent}%',
@@ -407,7 +407,7 @@ class _VariantSection extends StatelessWidget {
           Text.rich(
             TextSpan(
               children: [
-                TextSpan(text: '$label', style: textTheme.titleMedium),
+                TextSpan(text: label, style: textTheme.titleMedium),
                 if (value != null)
                   TextSpan(
                     text: '  ·  $value',

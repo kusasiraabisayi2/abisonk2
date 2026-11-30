@@ -18,8 +18,7 @@ abstract final class AppNavigator {
         MaterialPageRoute(builder: (context) => page),
       ));
 
-  static void pop<T>(BuildContext context, [T? result]) =>
-      _root(context).pop<T>(result);
+  static void pop(BuildContext context) => _root(context).pop<void>();
 
   /// Pops every route above the main shell.
   static void popToRoot(BuildContext context) =>

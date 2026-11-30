@@ -24,7 +24,7 @@ class ProductTagChip extends StatelessWidget {
       return const SizedBox.shrink();
     }
     final (label, color) = switch (tag) {
-      ProductTag.sale => ('${discountPercent}% OFF', AppColors.tagSale),
+      ProductTag.sale => ('$discountPercent% OFF', AppColors.tagSale),
       ProductTag.newArrival => ('NEW', AppColors.tagNew),
       ProductTag.hot => ('HOT', AppColors.tagHot),
       ProductTag.bestSeller => ('BEST SELLER', AppColors.tagBestSeller),
@@ -35,7 +35,7 @@ class ProductTagChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: solid ? color : color.withValues(alpha: 0.12),
-        borderRadius: const BorderRadius.circular(6),
+        borderRadius: const BorderRadius.all(Radius.circular(6)),
       ),
       child: Text(
         label,

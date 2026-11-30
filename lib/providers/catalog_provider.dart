@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart' show ChangeNotifier;
 
 import '../core/catalog_filter.dart';
 import '../data/catalog_repository.dart';

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -43,7 +45,7 @@ class CartScreen extends StatelessWidget {
         actions: [
           if (cart.isNotEmpty)
             TextButton(
-              onPressed: () => _confirmClear(context, cart),
+              onPressed: () => unawaited(_confirmClear(context, cart)),
               child: const Text('Clear'),
             ),
         ],
@@ -146,7 +148,7 @@ class _FreeShippingProgress extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           ClipRRect(
-            borderRadius: const BorderRadius.circular(999),
+            borderRadius: const BorderRadius.all(Radius.circular(999)),
             child: LinearProgressIndicator(
               value: freeShipping ? 1 : cart.freeShippingProgress,
               minHeight: 6,
@@ -197,7 +199,7 @@ class _PromoCodeTileState extends State<_PromoCodeTile> {
         color: AppColors.success.withValues(alpha: 0.08),
         child: Row(
           children: [
-            const Icon(Icons.verification_outlined, color: AppColors.success),
+            const Icon(Icons.verified_outlined, color: AppColors.success),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -274,7 +276,7 @@ class _CartTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
-            borderRadius: const BorderRadius.circular(12),
+            borderRadius: const BorderRadius.all(Radius.circular(12)),
             child: SizedBox(
               width: 76,
               height: 76,

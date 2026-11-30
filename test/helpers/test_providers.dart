@@ -1,6 +1,6 @@
 import 'package:duka/providers/app_providers.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/single_child_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// In-memory SharedPreferences backed by [values].

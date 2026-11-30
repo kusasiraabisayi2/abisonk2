@@ -91,7 +91,7 @@ class QuantitySelector extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: scheme.surface,
-        borderRadius: const BorderRadius.circular(10),
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
         border: Border.all(color: scheme.outlineVariant),
       ),
       child: Row(
@@ -133,7 +133,7 @@ class _StepButton extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return InkWell(
       onTap: enabled ? onTap : null,
-      borderRadius: const BorderRadius.circular(10),
+      borderRadius: const BorderRadius.all(Radius.circular(10)),
       child: Padding(
         padding: const EdgeInsets.all(8),
         child: Icon(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../core/app_navigator.dart';
 import '../core/theme/app_colors.dart';
@@ -74,7 +75,7 @@ class ProductCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: scheme.surface,
-          borderRadius: const BorderRadius.circular(16),
+          borderRadius: const BorderRadius.all(Radius.circular(16)),
           border: Border.all(color: scheme.outlineVariant),
         ),
         child: Column(

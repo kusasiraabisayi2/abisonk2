@@ -9,6 +9,15 @@ class Address {
     this.note,
   });
 
+  factory Address.fromJson(Map<String, dynamic> json) => Address(
+    id: json['id'] as String? ?? '',
+    fullName: json['fullName'] as String? ?? '',
+    phone: json['phone'] as String? ?? '',
+    street: json['street'] as String? ?? '',
+    city: json['city'] as String? ?? '',
+    note: json['note'] as String?,
+  );
+
   final String id;
   final String fullName;
   final String phone;
@@ -28,13 +37,4 @@ class Address {
     'city': city,
     'note': note,
   };
-
-  factory Address.fromJson(Map<String, dynamic> json) => Address(
-    id: json['id'] as String? ?? '',
-    fullName: json['fullName'] as String? ?? '',
-    phone: json['phone'] as String? ?? '',
-    street: json['street'] as String? ?? '',
-    city: json['city'] as String? ?? '',
-    note: json['note'] as String?,
-  );
 }

@@ -3,6 +3,7 @@ import 'package:duka/providers/cart_provider.dart';
 import 'package:duka/providers/favorites_provider.dart';
 import 'package:duka/screens/explore_screen.dart';
 import 'package:duka/screens/product_detail_screen.dart';
+import 'package:duka/widgets/product_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';

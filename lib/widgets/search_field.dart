@@ -62,7 +62,7 @@ class SearchTapField extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
           color: scheme.surface,
-          borderRadius: const BorderRadius.circular(14),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           border: Border.all(color: scheme.outlineVariant),
         ),
         child: Row(

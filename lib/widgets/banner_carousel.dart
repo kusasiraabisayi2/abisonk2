@@ -39,10 +39,12 @@ class _BannerCarouselState extends State<BannerCarousel> {
           return;
         }
         final next = (_page + 1) % widget.banners.length;
-        _controller.animateToPage(
-          next,
-          duration: const Duration(milliseconds: 450),
-          curve: Curves.easeOutCubic,
+        unawaited(
+          _controller.animateToPage(
+            next,
+            duration: const Duration(milliseconds: 450),
+            curve: Curves.easeOutCubic,
+          ),
         );
       });
     }
@@ -87,7 +89,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
                 height: 6,
                 decoration: BoxDecoration(
                   color: index == _page ? scheme.primary : scheme.outline,
-                  borderRadius: const BorderRadius.circular(3),
+                  borderRadius: const BorderRadius.all(Radius.circular(3)),
                 ),
               ),
           ],
@@ -109,7 +111,7 @@ class _BannerCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: ClipRRect(
-        borderRadius: const BorderRadius.circular(20),
+        borderRadius: const BorderRadius.all(Radius.circular(20)),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -141,7 +143,7 @@ class _BannerCard extends StatelessWidget {
                     ),
                     decoration: const BoxDecoration(
                       color: AppColors.accent,
-                      borderRadius: BorderRadius.circular(6),
+                      borderRadius: BorderRadius.all(Radius.circular(6)),
                     ),
                     child: Text(
                       banner.eyebrow.toUpperCase(),
@@ -237,7 +239,7 @@ class _CountdownTimerState extends State<CountdownTimer> {
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primary,
-        borderRadius: const BorderRadius.circular(6),
+        borderRadius: const BorderRadius.all(Radius.circular(6)),
       ),
       child: Text(
         value,

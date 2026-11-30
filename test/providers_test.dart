@@ -1,17 +1,18 @@
 import 'dart:convert';
 
+import 'package:duka/core/catalog_filter.dart';
 import 'package:duka/data/catalog_repository.dart';
 import 'package:duka/data/demo_data.dart';
 import 'package:duka/data/local_stores.dart';
+import 'package:duka/models/address.dart';
+import 'package:duka/models/order.dart';
+import 'package:duka/models/product.dart';
 import 'package:duka/providers/cart_provider.dart';
 import 'package:duka/providers/catalog_provider.dart';
 import 'package:duka/providers/favorites_provider.dart';
 import 'package:duka/providers/orders_provider.dart';
 import 'package:duka/providers/profile_provider.dart';
 import 'package:duka/providers/theme_provider.dart';
-import 'package:duka/models/address.dart';
-import 'package:duka/models/order.dart';
-import 'package:duka/models/product.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

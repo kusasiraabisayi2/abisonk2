@@ -57,7 +57,7 @@ abstract final class Formatters {
   static String time(DateTime date) => '${two(date.hour)}:${two(date.minute)}';
 
   /// 30 Nov 2026, 14:30
-  static String dateTime(DateTime date) => '${date(date)}, ${time(date)}';
+  static String dateTime(DateTime when) => '${date(when)}, ${time(when)}';
 
   /// 3 items / 1 item
   static String count(int value, String singular, [String? plural]) =>

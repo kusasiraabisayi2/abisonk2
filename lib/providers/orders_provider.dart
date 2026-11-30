@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart' show ChangeNotifier;
 
 import '../core/formatters.dart';
-import '../core/product_lookup.dart';
 import '../core/pricing.dart';
+import '../core/product_lookup.dart';
 import '../data/demo_data.dart';
 import '../data/local_stores.dart';
 import '../models/address.dart';

@@ -246,7 +246,7 @@ class _PillButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: highlighted ? scheme.primary : scheme.surface,
-        borderRadius: const BorderRadius.circular(10),
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
         border: Border.all(color: highlighted ? scheme.primary : scheme.outlineVariant),
       ),
       child: Row(
@@ -266,7 +266,7 @@ class _PillButton extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
               decoration: BoxDecoration(
                 color: highlighted ? scheme.onPrimary : scheme.primary,
-                borderRadius: const BorderRadius.circular(999),
+                borderRadius: const BorderRadius.all(Radius.circular(999)),
               ),
               child: Text(
                 '$badge',
@@ -285,7 +285,7 @@ class _PillButton extends StatelessWidget {
     }
     return InkWell(
       onTap: onPressed,
-      borderRadius: const BorderRadius.circular(10),
+      borderRadius: const BorderRadius.all(Radius.circular(10)),
       child: button,
     );
   }
